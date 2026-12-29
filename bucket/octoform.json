@@ -1,16 +1,16 @@
 {
-    "version": "1.6.0",
+    "version": "1.6.1",
     "description": "Declarative plan/apply governance for GitHub repositories: settings, branch rules, environments and files, from one YAML file",
     "homepage": "https://docs.harrechea.dev/octoform/",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/hector-ae21/octoform/releases/download/v1.6.0/octoform-1.6.0-windows-x64.zip",
-            "hash": "37a5b6d8231a2c634b3186793472849e00736133a6b8e416000a9a03d3ee2afe"
+            "url": "https://github.com/hector-ae21/octoform/releases/download/v1.6.1/octoform-1.6.1-windows-x64.zip",
+            "hash": "fbc4ddd9f0a69c05fea965b9d8315807c2485350188345384d756f98748bb6c1"
         },
         "arm64": {
-            "url": "https://github.com/hector-ae21/octoform/releases/download/v1.6.0/octoform-1.6.0-windows-arm64.zip",
-            "hash": "d3ba43e907a428a9580b58cab2a09df51cb6ecc84dba2afbcb5c71539c49ba32"
+            "url": "https://github.com/hector-ae21/octoform/releases/download/v1.6.1/octoform-1.6.1-windows-arm64.zip",
+            "hash": "202479f61750acf70be064f042d01fbfe408cadbc39936ce0cc483aa9623e8b9"
         }
     },
     "bin": "octoform.exe",
