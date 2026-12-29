@@ -1,0 +1,33 @@
+{
+    "version": "1.3.0",
+    "description": "Share the code graph of a project through Git, so every computer and coding agent queries it instead of building it again",
+    "homepage": "https://hector-ae21.github.io/ai_sharedgraph-docs/",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/hector-ae21/ai_sharedgraph/releases/download/v1.3.0/sharedgraph-1.3.0-windows-x64.zip",
+            "hash": "3260ff351a4f2e036f0aaac3b38ae0469ef28a471d7c2a23a74b58a92864fc79"
+        },
+        "arm64": {
+            "url": "https://github.com/hector-ae21/ai_sharedgraph/releases/download/v1.3.0/sharedgraph-1.3.0-windows-arm64.zip",
+            "hash": "bd08f91a8ac9b137b4ce907548beb143d0170178c73f4fa7936be5bdd059c651"
+        }
+    },
+    "bin": "sharedgraph.exe",
+    "checkver": {
+        "github": "https://github.com/hector-ae21/ai_sharedgraph"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/hector-ae21/ai_sharedgraph/releases/download/v$version/sharedgraph-$version-windows-x64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/hector-ae21/ai_sharedgraph/releases/download/v$version/sharedgraph-$version-windows-arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/hector-ae21/ai_sharedgraph/releases/download/v$version/SHA256SUMS"
+        }
+    }
+}
