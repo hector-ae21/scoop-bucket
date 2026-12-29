@@ -1,0 +1,33 @@
+{
+    "version": "1.5.0",
+    "description": "Declarative plan/apply governance for GitHub repositories: settings, branch rules, environments and files, from one YAML file",
+    "homepage": "https://hector-ae21.github.io/octoform-docs/",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/hector-ae21/octoform/releases/download/v1.5.0/octoform-1.5.0-windows-x64.zip",
+            "hash": "0a024c25b354a5eb15a39a6174d2187f7eb03e584c462f974b07770e45d8f6ba"
+        },
+        "arm64": {
+            "url": "https://github.com/hector-ae21/octoform/releases/download/v1.5.0/octoform-1.5.0-windows-arm64.zip",
+            "hash": "bd599ef37f80788aa162faf82ee6058d27b1a5d900645ea88639a087726e4248"
+        }
+    },
+    "bin": "octoform.exe",
+    "checkver": {
+        "github": "https://github.com/hector-ae21/octoform"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/hector-ae21/octoform/releases/download/v$version/octoform-$version-windows-x64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/hector-ae21/octoform/releases/download/v$version/octoform-$version-windows-arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/hector-ae21/octoform/releases/download/v$version/SHA256SUMS"
+        }
+    }
+}
