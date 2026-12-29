@@ -3,21 +3,21 @@
     "name": "kitsuform",
     "repository": "hector-ae21/kitsuform",
     "description": "Declarative plan/apply governance for GitLab: groups, projects and protected branches, from one YAML file",
-    "homepage": "https://hector-ae21.github.io/kitsuform-docs/",
+    "homepage": "https://docs.harrechea.dev/kitsuform/",
     "license": "MIT"
   },
   {
     "name": "octoform",
     "repository": "hector-ae21/octoform",
     "description": "Declarative plan/apply governance for GitHub repositories: settings, branch rules, environments and files, from one YAML file",
-    "homepage": "https://hector-ae21.github.io/octoform-docs/",
+    "homepage": "https://docs.harrechea.dev/octoform/",
     "license": "MIT"
   },
   {
     "name": "sharedgraph",
     "repository": "hector-ae21/ai_sharedgraph",
     "description": "Share the code graph of a project through Git, so every computer and coding agent queries it instead of building it again",
-    "homepage": "https://hector-ae21.github.io/ai_sharedgraph-docs/",
+    "homepage": "https://docs.harrechea.dev/sharedgraph/",
     "license": "Apache-2.0"
   }
 ]
