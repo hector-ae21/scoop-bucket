@@ -1,0 +1,33 @@
+{
+    "version": "1.2.0",
+    "description": "Declarative plan/apply governance for GitLab: groups, projects and protected branches, from one YAML file",
+    "homepage": "https://hector-ae21.github.io/kitsuform-docs/",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/hector-ae21/kitsuform/releases/download/v1.2.0/kitsuform-1.2.0-windows-x64.zip",
+            "hash": "fbebd3080328271a37f589d503e221de5f63faee64955a1befc3daf5b492ccfd"
+        },
+        "arm64": {
+            "url": "https://github.com/hector-ae21/kitsuform/releases/download/v1.2.0/kitsuform-1.2.0-windows-arm64.zip",
+            "hash": "4a6ad845ebf2d7d00c579dcb8bd13e3b404593a4d97a94267631a3b8f259b8f2"
+        }
+    },
+    "bin": "kitsuform.exe",
+    "checkver": {
+        "github": "https://github.com/hector-ae21/kitsuform"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/hector-ae21/kitsuform/releases/download/v$version/kitsuform-$version-windows-x64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/hector-ae21/kitsuform/releases/download/v$version/kitsuform-$version-windows-arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/hector-ae21/kitsuform/releases/download/v$version/SHA256SUMS"
+        }
+    }
+}

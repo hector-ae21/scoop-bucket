@@ -15,7 +15,9 @@ The manifests live in `bucket/`.
 
 <!-- recipes:start -->
 
-None is published yet.
+| App | Version | Description |
+| --- | --- | --- |
+| [`kitsuform`](https://hector-ae21.github.io/kitsuform-docs/) | 1.2.0 | Declarative plan/apply governance for GitLab: groups, projects and protected branches, from one YAML file |
 
 <!-- recipes:end -->
 
