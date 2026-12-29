@@ -1,7 +1,7 @@
 {
     "version": "1.3.0",
     "description": "Declarative plan/apply governance for GitLab: groups, projects and protected branches, from one YAML file",
-    "homepage": "https://hector-ae21.github.io/kitsuform-docs/",
+    "homepage": "https://docs.harrechea.dev/kitsuform/",
     "license": "MIT",
     "architecture": {
         "64bit": {
