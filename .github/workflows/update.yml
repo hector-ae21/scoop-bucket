@@ -1,0 +1,109 @@
+name: Update recipes
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      base: ${{ steps.changes.outputs.base }}
+      names: ${{ steps.changes.outputs.names }}
+      patch: ${{ steps.changes.outputs.patch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node scripts/update.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Collect the changes
+        id: changes
+        run: |
+          git add --all
+          {
+            echo "base=$(git rev-parse HEAD)"
+            echo "names=$(git diff --cached --name-only -- bucket | sed 's|^bucket/||; s|\.json$||' | tr '\n' ' ')"
+            echo "patch=$(git diff --cached --binary | base64 -w0)"
+          } >> "$GITHUB_OUTPUT"
+
+  test:
+    name: Test on windows-latest
+    needs: update
+    if: needs.update.outputs.names != ''
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.update.outputs.base }}
+          persist-credentials: false
+      - name: Install Scoop
+        run: |
+          $installer = Join-Path $env:RUNNER_TEMP 'install.ps1'
+          Invoke-WebRequest https://raw.githubusercontent.com/ScoopInstaller/Install/e983215f03f87e63e341337fe106fb5fc9c35bd1/install.ps1 -OutFile $installer
+          & $installer -RunAsAdmin
+          Join-Path $env:USERPROFILE 'scoop\shims' >> $env:GITHUB_PATH
+      - name: Install and run the changed manifests
+        env:
+          NAMES: ${{ needs.update.outputs.names }}
+          PATCH: ${{ needs.update.outputs.patch }}
+        run: |
+          $patch = Join-Path $env:RUNNER_TEMP 'recipes.patch'
+          [IO.File]::WriteAllBytes($patch, [Convert]::FromBase64String($env:PATCH))
+          git apply $patch
+          foreach ($name in -split $env:NAMES) {
+            $expected = (Get-Content "bucket/$name.json" -Raw | ConvertFrom-Json).version
+            scoop install ".\bucket\$name.json"
+            $output = & $name --version
+            if ($LASTEXITCODE -ne 0 -or "$output" -notmatch [regex]::Escape($expected)) {
+              throw "$name --version does not report $expected"
+            }
+          }
+
+  commit:
+    name: Commit
+    needs: [update, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.update.outputs.base }}
+      - name: Commit the tested recipes
+        env:
+          NAMES: ${{ needs.update.outputs.names }}
+          PATCH: ${{ needs.update.outputs.patch }}
+        run: |
+          echo "$PATCH" | base64 -d | git apply
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          read -ra names <<< "$NAMES"
+          for name in "${names[@]}"; do
+            git add "bucket/$name.json"
+            if [ "$name" = "${names[-1]}" ]; then git add README.md; fi
+            version=$(jq -r .version "bucket/$name.json")
+            git commit -m "chore: update $name to $version"
+          done
+          git push origin HEAD:main
