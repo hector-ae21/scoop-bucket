@@ -11,7 +11,13 @@ scoop install hector-ae21/<app>
 
 ## Manifests
 
-The manifests live in `bucket/`. None is published yet.
+The manifests live in `bucket/`.
+
+<!-- recipes:start -->
+
+None is published yet.
+
+<!-- recipes:end -->
 
 ## License
 
